@@ -14,23 +14,21 @@ interface LoginResponse {
 
 class AuthStore {
   private accessToken: string | null = localStorage.getItem("accessToken");
-  private refreshTokenValue: string | null = localStorage.getItem("refreshToken");
   public user: User | null = JSON.parse(localStorage.getItem("user") || "null");
 
   login(email: string, password: string): LoginResponse {
     // تحقق بسيط من بيانات وهمية
     if (email === "admin@test.com" && password === "123456") {
       const data: LoginResponse = {
-        access_token: "mock_access_token",
-        refresh_token: "mock_refresh_token",
+        access_token: "ddjdjdhdhdhdhhf",
+        refresh_token: "fjfjfjfjfjfjfjfjfj",
         user: {
-          id: "uuid-123",
+          id: "123",
           name: "Admin User",
           role: "admin",
         },
       };
       this.accessToken = data.access_token;
-      this.refreshTokenValue = data.refresh_token;
       this.user = data.user;
       localStorage.setItem("accessToken", data.access_token);
       localStorage.setItem("refreshToken", data.refresh_token);
@@ -53,7 +51,6 @@ class AuthStore {
 
   logout() {
     this.accessToken = null;
-    this.refreshTokenValue = null;
     this.user = null;
     localStorage.removeItem("accessToken");
     localStorage.removeItem("refreshToken");
